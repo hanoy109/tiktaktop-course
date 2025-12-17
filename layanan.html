@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Layanan - Tik Tak Top</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo"><i class="fa-solid fa-layer-group"></i> Tik Tak Top</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="dropdown">
+          <a href="layanan.html" class="active">Layanan <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="dropdown-content">
+            <a href="#pendaftaran">Pendaftaran</a>
+            <a href="#informasi">Informasi</a>
+          </div>
+        </li>
+        <li><a href="kelas.html">Kelas</a></li>
+        <li><a href="koleksi.html">Koleksi</a></li>
+      </ul>
+    </nav>
+
+    <section id="informasi" class="container">
+      <h2 class="section-title">Informasi Layanan</h2>
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-id-card card-icon"></i>
+          <h3>Keanggotaan</h3>
+          <p>Akses penuh ke semua fasilitas perpustakaan dan modul digital kami selamanya.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-laptop-file card-icon"></i>
+          <h3>Konsultasi Karir</h3>
+          <p>Bimbingan khusus untuk persiapan kerja dan review CV oleh HRD profesional.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-wifi card-icon"></i>
+          <h3>Free WiFi 24 Jam</h3>
+          <p>Akses internet super cepat untuk menunjang kegiatan belajar mengajar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pendaftaran" class="container" style="background: #f0f2f5; width: 100%; max-width: 100%; padding: 60px 20px">
+      <h2 class="section-title">Pendaftaran Anggota</h2>
+      <div class="form-box">
+        <p style="text-align: center; margin-bottom: 20px">Silahkan lengkapi data di bawah ini untuk bergabung.</p>
+
+        <form name="submit-to-google-sheet">
+          <div class="input-group">
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama" placeholder="Cth: Budi Santoso" required />
+          </div>
+
+          <div class="input-group">
+            <label>Program Kursus</label>
+            <select name="program" required>
+              <option value="">-- Pilih Program --</option>
+              <option value="Desain Grafis">Desain Grafis</option>
+              <option value="Web Programming">Web Programming</option>
+              <option value="Data Analysis">Data Analysis</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>NIK / NIS</label>
+            <input type="number" name="nik" placeholder="16 digit NIK" required />
+          </div>
+
+          <div class="input-group">
+            <label>Alamat Lengkap</label>
+            <textarea name="alamat" rows="3" placeholder="Jl. Mawar No. 10..." required></textarea>
+          </div>
+
+          <div class="input-group">
+            <label>Nomor WhatsApp</label>
+            <input type="tel" name="whatsapp" placeholder="0812xxxx" required />
+          </div>
+
+          <button type="submit" class="btn-submit">Daftar Sekarang <i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-col">
+        <h3>Tik Tak Top</h3>
+        <p>&copy; 2023 Tik Tak Top Course.</p>
+      </div>
+    </footer>
+    <script src="js/script.js"></script>
+  </body>
+</html>

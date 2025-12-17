@@ -1,0 +1,388 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+:root {
+  --primary: #6c5ce7; /* Ungu Modern */
+  --secondary: #a29bfe; /* Ungu Muda */
+  --accent: #fdcb6e; /* Kuning Emas */
+  --dark: #2d3436;
+  --light: #f9f9f9;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1rem 5%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo i {
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: 0.3s;
+  position: relative;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+}
+
+/* Dropdown styling */
+.dropdown {
+  position: relative;
+  height: 100%; /* Pastikan tinggi full agar area hover luas */
+  display: flex;
+  align-items: center;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* Muncul tepat di bawah navbar */
+  left: 0;
+  background: white;
+  min-width: 220px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Bayangan lebih lembut */
+  border-radius: 0 0 8px 8px; /* Lengkungan hanya di bawah */
+  overflow: hidden;
+  z-index: 999;
+  /* Trik agar mouse tidak 'lepas' saat turun */
+  margin-top: 0;
+  padding-top: 5px;
+  animation: slideDown 0.3s ease forwards;
+}
+
+/* Link di dalam dropdown */
+.dropdown-content a {
+  display: block;
+  padding: 15px 20px;
+  color: var(--dark);
+  text-decoration: none;
+  border-bottom: 1px solid #f0f0f0;
+  transition: 0.2s;
+  font-size: 0.95rem;
+}
+
+.dropdown-content a:hover {
+  background: var(--light);
+  color: var(--primary);
+  padding-left: 25px; /* Efek geser sedikit saat di-hover */
+}
+
+/* Memunculkan menu saat di-hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Animasi Slide Turun Halus */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* JUMBOTRON */
+.jumbotron {
+  background-image: url("/tiktaktop-course/img/halaman-utama.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+  height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+.hero-text {
+  background: rgba(0, 0, 0, 0.35); /* kotak transparan */
+  padding: 40px 50px;
+  border-radius: 20px; /* siku tumpul */
+  max-width: 720px;
+
+  backdrop-filter: blur(6px); /* efek kaca */
+  -webkit-backdrop-filter: blur(6px);
+}
+.btn-cta {
+  display: inline-block;
+  margin-top: 20px;
+
+  padding: 14px 40px;
+  background: linear-gradient(135deg, #c46efd, #c46efd);
+  color: white;
+
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+
+  border-radius: 14px; /* kotak tumpul */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: 0.3s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
+.jumbotron h1 {
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* SECTIONS UMUM */
+.container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+h2.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--primary);
+  position: relative;
+}
+h2.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+/* ABOUT PAGE STYLE */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.about-img img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* KOLEKSI STYLE */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: 0.5s;
+}
+.gallery-overlay {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  background: rgba(108, 92, 231, 0.9);
+  color: white;
+  padding: 15px;
+  transition: 0.3s;
+  text-align: center;
+}
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+.gallery-item:hover .gallery-overlay {
+  bottom: 0;
+}
+
+/* KELAS CARDS */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: 0.3s;
+  border-top: 5px solid var(--primary);
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+.card-icon {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.card button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.card button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* FORM STYLE */
+.form-box {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  max-width: 700px;
+  margin: 0 auto;
+}
+.input-group {
+  margin-bottom: 20px;
+}
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--dark);
+}
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-submit:hover {
+  background: #5649c0;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 50px 5%;
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+footer h3 {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+footer ul {
+  list-style: none;
+}
+footer ul li {
+  margin-bottom: 10px;
+}
+footer ul li a {
+  color: #ddd;
+  text-decoration: none;
+}
+.socials a {
+  color: white;
+  font-size: 1.5rem;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+.socials a:hover {
+  color: var(--accent);
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
